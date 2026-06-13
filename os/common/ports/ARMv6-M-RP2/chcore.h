@@ -686,7 +686,11 @@ __STATIC_INLINE void port_wait_for_interrupt(void) {
  */
 __STATIC_FORCEINLINE rtcnt_t port_rt_get_counter_value(void) {
 
+#if defined(TIMER0)
+  return TIMER0->TIMERAWL;
+#else
   return TIMER->TIMERAWL;
+#endif
 }
 
 /**
